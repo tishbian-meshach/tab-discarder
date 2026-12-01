@@ -1,0 +1,29 @@
+# Packaged builds (chrome://extensions > Pack extension, or zips for the Web Store)
+*.crx
+*.pem
+*.zip
+dist/
+build/
+
+# Dependencies and tooling, if added later
+node_modules/
+npm-debug.log*
+.eslintcache
+
+# Local-only files
+.trackerignore
+.env
+*.log
+*.tmp
+*.tmp.*
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Tab Discarder Settings</title>
+    <link rel="icon" href="../icons/icon32.png" />
+    <link rel="stylesheet" href="../styles/ui.css" />
+    <link rel="stylesheet" href="options.css" />
+    <script type="module" src="options.js"></script>
+  </head>
+  <body>
+    <div class="page">
+      <header class="page-header">
+        <img src="../icons/icon48.png" width="40" height="40" alt="" />
+        <div>
+          <h1>Tab Discarder</h1>
+          <p class="muted">Discarded tabs stay in the tab strip but release their memory. They reload when you open them.</p>
+        </div>
+      </header>
+
+      <section class="card" aria-labelledby="auto-heading">
+        <div class="card-head">
+          <span class="card-icon" data-icon="timer" data-size="18"></span>
+          <div>
+            <h2 id="auto-heading">Automatic discarding</h2>
+            <p class="muted">Periodically discard every tab except the one you are looking at.</p>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="row-text">
+            <label for="auto-enabled">Enable automatic discarding</label>
+            <p class="muted" id="auto-status">Off</p>
+          </div>
+          <div class="row-control">
+            <button class="btn sm" id="run-now" type="button">
+              <span data-icon="refresh-cw" data-size="14"></span>
+              Run now
+            </button>
+            <label class="switch">
+              <input type="checkbox" role="switch" id="auto-enabled" />
+              <span class="track"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="row-text">
+            <label for="auto-interval">Run every</label>
+            <p class="muted">Between 1 and 1440 minutes.</p>
+          </div>
+          <div class="row-control">
+            <input type="number" id="auto-interval" class="num" min="1" max="1440" step="1" inputmode="numeric" />
+            <span class="unit">minutes</span>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="row-text">
+            <label for="auto-idle">Only discard tabs unused for at least</label>
+            <p class="muted">Protects tabs you switched away from moments ago. Use 0 to discard all of them.</p>
+          </div>
+          <div class="row-control">
+            <input type="number" id="auto-idle" class="num" min="0" max="1440" step="1" inputmode="numeric" />
+            <span class="unit">minutes</span>
+          </div>
+        </div>
+
+        <div class="row" role="radiogroup" aria-labelledby="scope-label">
+          <div class="row-text">
+            <span class="label" id="scope-label">Windows</span>
+            <p class="muted">The visible tab in each window is always kept.</p>
+          </div>
+          <div class="row-control radios">
+            <label class="radio"><input type="radio" name="auto-scope" value="all" /> All windows</label>
+            <label class="radio"><input type="radio" name="auto-scope" value="current" /> Focused window only</label>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="rules-heading">
+        <div class="card-head">
+          <span class="card-icon" data-icon="shield-check" data-size="18"></span>
+          <div>
+            <h2 id="rules-heading">Protection rules</h2>
+            <p class="muted">Applied to "Discard other tabs" and automatic discarding. Tabs you pick by hand are always discarded.</p>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="row-text">
+            <label for="skip-pinned">Keep pinned tabs</label>
+          </div>
+          <div class="row-control">
+            <label class="switch">
+              <input type="checkbox" role="switch" id="skip-pinned" />
+              <span class="track"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="row-text">
+            <label for="skip-audible">Keep tabs playing audio</label>
+          </div>
+          <div class="row-control">
+            <label class="switch">
+              <input type="checkbox" role="switch" id="skip-audible" />
+              <span class="track"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="row stacked">
+          <div class="row-text">
+            <label for="site-input">Protected sites</label>
+            <p class="muted">Tabs on these sites and their subdomains are never discarded by bulk or automatic actions. You can also protect a site from the popup.</p>
+          </div>
+          <form class="site-form" id="site-form" novalidate>
+            <div class="site-input-wrap">
+              <span data-icon="globe" data-size="14"></span>
+              <input type="text" id="site-input" placeholder="example.com" autocomplete="off" spellcheck="false" />
+            </div>
+            <button class="btn" type="submit">
+              <span data-icon="plus" data-size="14"></span>
+              Add site
+            </button>
+          </form>
+          <p class="field-error" id="site-error" role="alert" hidden></p>
+          <ul class="site-list" id="site-list"></ul>
+          <p class="muted empty-sites" id="sites-empty">No protected sites yet.</p>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="keys-heading">
+        <div class="card-head">
+          <span class="card-icon" data-icon="keyboard" data-size="18"></span>
+          <div>
+            <h2 id="keys-heading">Keyboard shortcuts</h2>
+            <p class="muted">Work in any tab without opening the popup.</p>
+          </div>
+        </div>
+        <ul class="shortcut-list" id="shortcut-list"></ul>
+        <div class="card-foot">
+          <button class="btn sm" id="edit-shortcuts" type="button">
+            <span data-icon="external-link" data-size="14"></span>
+            Change shortcuts
+          </button>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="stats-heading">
+        <div class="card-head">
+          <span class="card-icon" data-icon="info" data-size="18"></span>
+          <div>
+            <h2 id="stats-heading">Activity</h2>
+            <p class="muted">Counted since the extension was installed.</p>
+          </div>
+        </div>
+        <dl class="stats">
+          <div><dt>Tabs discarded in total</dt><dd id="stat-total">0</dd></div>
+          <div><dt>Currently discarded</dt><dd id="stat-now">0</dd></div>
+          <div><dt>Last automatic run</dt><dd id="stat-last">Never</dd></div>
+        </dl>
+      </section>
+
+    </div>
+  </body>
+</html>

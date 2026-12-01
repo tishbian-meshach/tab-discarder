@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Tab Discarder</title>
+    <link rel="stylesheet" href="../styles/ui.css" />
+    <link rel="stylesheet" href="popup.css" />
+    <script type="module" src="popup.js"></script>
+  </head>
+  <body>
+    <header class="header">
+      <div class="brand">
+        <img class="brand-logo" src="../icons/icon128.png" width="32" height="32" alt="" />
+        <div>
+          <h1>Tab Discarder</h1>
+          <p class="muted" id="summary">&nbsp;</p>
+        </div>
+      </div>
+      <button class="icon-btn" id="open-options" title="Settings" aria-label="Settings">
+        <span data-icon="settings"></span>
+      </button>
+    </header>
+
+    <main>
+      <section class="site" id="site-bar" aria-label="Current site" hidden>
+        <img class="favicon" id="site-favicon" alt="" width="16" height="16" />
+        <div class="site-text">
+          <span class="site-host" id="site-host"></span>
+        </div>
+        <button class="btn sm protect-btn" id="protect-site" type="button" aria-pressed="false">
+          <span data-icon="shield" data-size="14" id="protect-icon"></span>
+          <span id="protect-label">Protect site</span>
+        </button>
+      </section>
+
+      <section class="actions" aria-label="Quick actions">
+        <button class="action" id="discard-current">
+          <span class="action-icon" data-icon="app-window"></span>
+          <span class="action-text">
+            <span class="action-title">Discard current</span>
+            <span class="action-sub">Opens previous tab</span>
+          </span>
+        </button>
+        <button class="action" id="discard-others">
+          <span class="action-icon" data-icon="layers"></span>
+          <span class="action-text">
+            <span class="action-title">Discard others</span>
+            <span class="action-sub" id="others-sub">In this window</span>
+          </span>
+        </button>
+      </section>
+
+
+      <section class="tabs" aria-label="Tabs">
+        <div class="search">
+          <span data-icon="search" data-size="14"></span>
+          <input type="search" id="search" placeholder="Search by title or site" aria-label="Search tabs" autocomplete="off" />
+          <kbd>/</kbd>
+        </div>
+        <div class="list-toolbar">
+          <label class="check">
+            <input type="checkbox" id="select-all" />
+            <span>Select all</span>
+          </label>
+          <div class="segmented" role="group" aria-label="Filter tabs">
+            <button type="button" data-filter="all" aria-pressed="true">All <span class="count" id="count-all"></span></button>
+            <button type="button" data-filter="active" aria-pressed="false" title="Tabs that are loaded in memory">Active <span class="count" id="count-active"></span></button>
+            <button type="button" data-filter="discarded" aria-pressed="false">Discarded <span class="count" id="count-discarded"></span></button>
+          </div>
+        </div>
+        <ul class="tab-list" id="tab-list"></ul>
+        <p class="empty muted" id="empty" hidden>No tabs match your search.</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span id="selection-count" class="muted">No tabs selected</span>
+      <div class="footer-actions">
+        <button class="btn ghost sm" id="clear-selection" type="button" disabled>Clear</button>
+        <button class="btn primary sm" id="discard-selected" type="button" disabled>
+          <span data-icon="snowflake" data-size="14"></span>
+          Discard selected
+        </button>
+      </div>
+    </footer>
+  </body>
+</html>

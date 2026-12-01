@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "Tab Discarder",
+  "version": "1.2.0",
+  "description": "Free memory by discarding tabs manually, by selection, or automatically on a schedule.",
+  "minimum_chrome_version": "120",
+  "permissions": [
+    "tabs",
+    "alarms",
+    "storage",
+    "favicon",
+    "tabGroups"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Tab Discarder",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "options_page": "options/options.html",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "commands": {
+    "discard-current": {
+      "suggested_key": {
+        "default": "Alt+Shift+D"
+      },
+      "description": "Discard the current tab"
+    },
+    "discard-others": {
+      "suggested_key": {
+        "default": "Alt+Shift+O"
+      },
+      "description": "Discard all other tabs in this window"
+    }
+  }
+}
